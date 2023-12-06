@@ -1,6 +1,7 @@
 import {cart, addToCart} from '../data/cart.js';//  ../ represents escaping the current folder we are in
 //inside the brackets we can also type cart as myCart in order to rename it#
 import {products} from '../data/products.js';
+import {formatCurrency} from './utils/money.js';
 
 let productsHTML = '';
 //this takes each item in products and saves it in product parameter then performs what is in the forEach statement
@@ -25,7 +26,7 @@ products.forEach((product) =>{
   </div>
 
   <div class="product-price">
-    $${(product.priceCents / 100).toFixed(2)}
+    $${formatCurrency(product.priceCents)}
   </div>
 
   <div class="product-quantity-container">
